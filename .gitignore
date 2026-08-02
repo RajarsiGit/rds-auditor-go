@@ -1,0 +1,27 @@
+# Build output
+/rds-auditor
+/rds-auditor.exe
+/rds-auditor-*
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries and coverage
+*.test
+*.out
+coverage.*
+
+# Go build/vet cache (if ever run with a local cache dir)
+/bin/
+/dist/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
