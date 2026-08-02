@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-08-02
+
 ### Added
 
 - Initial Go rewrite of the RDS fleet auditor: CLI entrypoint, multi-account/
@@ -22,3 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions workflows for build/vet/test/gofmt and golangci-lint.
 - GoReleaser-based release workflow that publishes cross-platform binaries
   on tag push.
+
+[Unreleased]: https://github.com/RajarsiGit/rds-auditor-go/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/RajarsiGit/rds-auditor-go/releases/tag/v0.1.0
