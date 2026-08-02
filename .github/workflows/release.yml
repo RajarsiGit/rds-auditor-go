@@ -21,11 +21,32 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: Extract release notes from CHANGELOG.md
+        id: changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v ver="$version" '
+            /^## \[/ {
+              if (found) exit
+              if ($0 ~ ("\\[" ver "\\]")) { found=1; next }
+            }
+            found { print }
+          ' CHANGELOG.md | sed '/^\[.*\]: /d' > RELEASE_NOTES.md
+
+          if [ -s RELEASE_NOTES.md ]; then
+            echo "Using CHANGELOG.md section for $version as release notes:"
+            cat RELEASE_NOTES.md
+            echo "args=--release-notes=RELEASE_NOTES.md" >> "$GITHUB_OUTPUT"
+          else
+            echo "No CHANGELOG.md section found for [$version]; falling back to GoReleaser's default commit-based changelog."
+            echo "args=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7
         with:
           distribution: goreleaser
           version: latest
-          args: release --clean
+          args: release --clean ${{ steps.changelog.outputs.args }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
